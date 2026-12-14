@@ -1,1 +1,82 @@
-
+[
+  {
+    "id": "cs",
+    "name": "Computer Science",
+    "units": [
+      {
+        "code": "ICS 1101",
+        "title": "Introduction to Programming",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "ICS 1202",
+        "title": "Data Structures and Algorithms",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      }
+    ]
+  },
+  {
+    "id": "csf",
+    "name": "Computer Security and Forensics",
+    "units": [
+      {
+        "code": "CSF 2101",
+        "title": "Operating Systems",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "CSF 2103",
+        "title": "Computer Forensics I",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      }
+    ]
+  },
+  {
+    "id": "se",
+    "name": "Software Engineering",
+    "units": [
+      {
+        "code": "SED 2101",
+        "title": "Software Requirements Engineering",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "SED 2202",
+        "title": "Object-Oriented Software Design",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      }
+    ]
+  },
+  {
+    "id": "it",
+    "name": "Information Technology",
+    "units": [
+      {
+        "code": "BIT 1104",
+        "title": "Computer Networks",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "BIT 1203",
+        "title": "Database Systems",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      }
+    ]
+  }
+]
