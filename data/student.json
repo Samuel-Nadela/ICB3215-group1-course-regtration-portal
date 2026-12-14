@@ -1,0 +1,45 @@
+{
+  "registrationPeriod": {
+    "semester": "Fall 2026",
+    "deadline": "September 15, 2026",
+    "daysLeft": 4,
+    "status": "Active"
+  },
+  "students": [
+    {
+        "regNo": "I132/G/121234/25",
+        "name": "Alex Morgan",
+        "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f", 
+        "major": "Computer Security & Forensics",
+        "standing": "Year 4, Semester 1"
+    },
+    {
+        "regNo": "I132/G/148920/25",
+        "name": "Jordan Vance",
+        "passwordHash": "87c4b756b5e9c919b8a9dd6a218738910e639836a30b2e83c2b031d37b2369c3", 
+        "major": "Computer Science",
+        "standing": "Year 1, Semester 1"
+    },
+    {
+        "regNo": "I132/G/163412/25",
+        "name": "Brian Otieno",
+        "passwordHash": "0b14d501a594442a01c6859541bcb3e8164d183d32937b851363549dc5225988",
+        "major": "Software Engineering",
+        "standing": "Year 3, Semester 1"
+    },
+    {
+        "regNo": "I132/G/179055/25",
+        "name": "Faith Wanjiku",
+        "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", 
+        "major": "Information Technology",
+        "standing": "Year 2, Semester 1"
+    },
+    {
+        "regNo": "I132/G/194801/25",
+        "name": "Kevin Kamau",
+        "passwordHash": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+        "major": "Computer Security & Forensics",
+        "standing": "Year 2, Semester 1"
+    }
+  ]
+}

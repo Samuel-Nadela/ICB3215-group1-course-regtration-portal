@@ -1,0 +1,436 @@
+:root {
+  /* Brand Greens */
+  --green-950: #0f3615;
+  --green-900: #164e1e;
+  --green-800: #1b5e20;
+  --green-700: #2e7d32;
+  --green-600: #388e3c;
+  --green-100: #dcfce7;
+  --green-50: #f2f9f3;
+  --green-border: #c3e2c8;
+
+  /* Light Mode Surfaces & Text */
+  --bg-page: #f6f7f6;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --input-bg: #ffffff;
+  --text-main: #181c19;
+  --text-muted: #4b554e;
+  --border-light: #dfe4e0;
+  --nav-active-text: #1b5e20;
+  --nav-active-bar: #2e7d32;
+  --banner-bg: #f2f9f3;
+  --banner-border: #c3e2c8;
+  --banner-text: #164e1e;
+}
+
+[data-theme="dark"] {
+  --bg-page: #111412;
+  --surface: #181c19;
+  --surface-elevated: #202622;
+  --input-bg: #141815;
+  --text-main: #eef2ef;
+  --text-muted: #a3afa7;
+  --border-light: #2b332e;
+  --nav-active-text: #7cc984;
+  --nav-active-bar: #5eb367;
+  --banner-bg: #18261b;
+  --banner-border: #2a4730;
+  --banner-text: #cde8d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portal-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Top Green Bar */
+.topbar {
+  background: linear-gradient(90deg, var(--green-950) 0%, var(--green-800) 100%);
+  color: #ffffff;
+  padding: 0.7rem 1.5rem;
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-divider {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 1.1rem;
+}
+
+.module-pill {
+  background-color: var(--green-100);
+  color: var(--green-950);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.7rem;
+  border-radius: 9999px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Theme Toggle Icons */
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* Auth Controls in Topbar */
+.auth-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-topbar-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.8rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-topbar-outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-topbar-outline.btn-sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.76rem;
+}
+
+.btn-topbar-solid {
+  background-color: var(--green-100);
+  border: 1px solid var(--green-100);
+  color: var(--green-950);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.38rem 0.85rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-topbar-solid:hover {
+  opacity: 0.92;
+}
+
+/* Student Profile Metadata */
+.student-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.student-meta[hidden],
+.auth-controls[hidden] {
+  display: none;
+}
+
+.student-avatar {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.student-details {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.student-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.student-sub {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  padding: 0.38rem;
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Sub-Navigation */
+.subnav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 1.5rem;
+}
+
+.subnav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  overflow-x: auto;
+}
+
+.subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 0.15rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.subnav-link:hover {
+  color: var(--text-main);
+}
+
+.subnav-link.is-active {
+  color: var(--nav-active-text);
+  font-weight: 600;
+  border-bottom-color: var(--nav-active-bar);
+}
+
+/* Status Banner */
+.status-band {
+  background-color: var(--surface);
+  padding: 0.85rem 1.5rem;
+}
+
+.status-banner {
+  max-width: 1440px;
+  margin: 0 auto;
+  background-color: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--banner-text);
+  font-size: 0.86rem;
+}
+
+.status-icon {
+  color: var(--nav-active-bar);
+  flex-shrink: 0;
+}
+
+.status-text {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  color: var(--nav-active-bar);
+}
+
+/* Auth Modal */
+.auth-modal {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0;
+  background-color: var(--surface-elevated);
+  color: var(--text-main);
+  width: min(92vw, 420px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.auth-modal::backdrop {
+  background: rgba(10, 14, 11, 0.65);
+}
+
+.modal-card {
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  background-color: var(--bg-page);
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.modal-tab.is-active {
+  background-color: var(--surface-elevated);
+  color: var(--nav-active-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.auth-form[hidden] {
+  display: none;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border-light);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.form-field input:focus {
+  outline: 2px solid var(--green-700);
+  border-color: transparent;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.auth-error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  font-size: 0.82rem;
+  margin: 0 0 0.85rem;
+}
+
+.btn-primary-green {
+  background-color: var(--green-800);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.45rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.btn-primary-green:hover {
+  background-color: var(--green-900);
+}
+
+/* Shared Icon Sizes */
+.icon-xs { width: 1rem; height: 1rem; flex-shrink: 0; }
+.icon-sm { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+.icon-md { width: 1.5rem; height: 1.5rem; flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .topbar { padding: 0.65rem 1rem; }
+  .student-sub, .module-pill, .brand-divider { display: none; }
+  .subnav, .status-band { padding-left: 1rem; padding-right: 1rem; }
+}
