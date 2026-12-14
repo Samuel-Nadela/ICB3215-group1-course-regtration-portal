@@ -3,80 +3,52 @@
     "id": "cs",
     "name": "Computer Science",
     "units": [
-      {
-        "code": "ICS 1101",
-        "title": "Introduction to Programming",
-        "creditHours": 3,
-        "year": 1,
-        "semester": 1
-      },
-      {
-        "code": "ICS 1202",
-        "title": "Data Structures and Algorithms",
-        "creditHours": 3,
-        "year": 1,
-        "semester": 2
-      }
+      { "code": "ICS 1101", "title": "Introduction to Programming", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "ICS 1102", "title": "Discrete Structures", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "ICS 1103", "title": "Computer Organization", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "ICS 1201", "title": "Data Structures and Algorithms", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "ICS 1202", "title": "Object-Oriented Programming", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "ICS 1203", "title": "Introduction to Databases", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "ICS 1204", "title": "Software Engineering Basics", "creditHours": 3, "year": 1, "semester": 2 }
     ]
   },
   {
     "id": "csf",
     "name": "Computer Security and Forensics",
     "units": [
-      {
-        "code": "CSF 2101",
-        "title": "Operating Systems",
-        "creditHours": 3,
-        "year": 2,
-        "semester": 1
-      },
-      {
-        "code": "CSF 2103",
-        "title": "Computer Forensics I",
-        "creditHours": 3,
-        "year": 2,
-        "semester": 1
-      }
+      { "code": "CSF 1101", "title": "Foundations of Computing", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "CSF 1102", "title": "Discrete Mathematics", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "CSF 1103", "title": "Introduction to Computer Security", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "CSF 1201", "title": "Digital Forensics Fundamentals", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "CSF 1202", "title": "Networking Basics", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "CSF 1203", "title": "Operating Systems Overview", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "CSF 1204", "title": "Database Concepts", "creditHours": 3, "year": 1, "semester": 2 }
     ]
   },
   {
     "id": "se",
     "name": "Software Engineering",
     "units": [
-      {
-        "code": "SED 2101",
-        "title": "Software Requirements Engineering",
-        "creditHours": 3,
-        "year": 2,
-        "semester": 1
-      },
-      {
-        "code": "SED 2202",
-        "title": "Object-Oriented Software Design",
-        "creditHours": 3,
-        "year": 2,
-        "semester": 2
-      }
+      { "code": "SE 1101", "title": "Fundamentals of Software Development", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "SE 1102", "title": "Programming Logic and Problem Solving", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "SE 1103", "title": "Computing Mathematics I", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "SE 1201", "title": "Software Requirements Analysis", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "SE 1202", "title": "Version Control and Team Workflows", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "SE 1203", "title": "Web Foundations", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "SE 1204", "title": "Database Design Fundamentals", "creditHours": 3, "year": 1, "semester": 2 }
     ]
   },
   {
     "id": "it",
     "name": "Information Technology",
     "units": [
-      {
-        "code": "BIT 1104",
-        "title": "Computer Networks",
-        "creditHours": 3,
-        "year": 1,
-        "semester": 1
-      },
-      {
-        "code": "BIT 1203",
-        "title": "Database Systems",
-        "creditHours": 3,
-        "year": 1,
-        "semester": 2
-      }
+      { "code": "BIT 1101", "title": "Information Systems Fundamentals", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "BIT 1102", "title": "Computer Hardware and Troubleshooting", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "BIT 1103", "title": "Business Mathematics for IT", "creditHours": 3, "year": 1, "semester": 1 },
+      { "code": "BIT 1201", "title": "Computer Networks Fundamentals", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "BIT 1202", "title": "Systems Administration Basics", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "BIT 1203", "title": "Introduction to Web Technologies", "creditHours": 3, "year": 1, "semester": 2 },
+      { "code": "BIT 1204", "title": "IT Project Management Basics", "creditHours": 3, "year": 1, "semester": 2 }
     ]
   }
 ]
