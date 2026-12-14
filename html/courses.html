@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOOUST - Courses &amp; Units</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/courses.css" />
+</head>
+<body>
+  <header class="portal-header">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <a href="index.html" class="brand-logo" aria-label="JOOUST Home">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            </svg>
+            <span>JOOUST</span>
+          </a>
+          <span class="brand-divider" aria-hidden="true">|</span>
+          <span class="module-pill">Courses &amp; Units</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark mode" title="Toggle theme">
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="subnav" aria-label="Portal Navigation">
+      <div class="subnav-inner">
+        <a href="index.html" class="subnav-link">
+          <span>Dashboard</span>
+        </a>
+        <a href="courses.html" class="subnav-link is-active" aria-current="page">
+          <span>Courses &amp; Units</span>
+        </a>
+        <a href="registration.html" class="subnav-link">
+          <span>Registration</span>
+        </a>
+        <a href="about.html" class="subnav-link">
+          <span>About</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="courses-main">
+    <section class="page-intro">
+      <h1>Programs &amp; Semester Units</h1>
+      <p>Choose a program, year, and semester to view units and select what you need for registration.</p>
+    </section>
+
+    <section class="filters-bar" aria-label="Filter Units">
+      <div class="filter-group">
+        <label for="program-select">Program</label>
+        <select id="program-select" name="program">
+          <option value="all">All Programs</option>
+          <option value="cs">Computer Science</option>
+          <option value="csf">Computer Security and Forensics</option>
+          <option value="se">Software Engineering</option>
+          <option value="it">Information Technology</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="year-select">Year of Study</label>
+        <select id="year-select" name="year">
+          <option value="all">All Years</option>
+          <option value="1">Year 1</option>
+          <option value="2">Year 2</option>
+          <option value="3">Year 3</option>
+          <option value="4">Year 4</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="semester-select">Semester</label>
+        <select id="semester-select" name="semester">
+          <option value="all">All Semesters</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-filters-btn" class="btn-secondary">Reset</button>
+    </section>
+
+    <section class="courses-content">
+      <div id="units-container" class="units-grid" aria-live="polite"></div>
+
+      <aside class="selection-bar" aria-label="Selected Units Summary">
+        <p><span id="selected-count">0</span> unit(s) selected</p>
+        <a href="registration.html" id="proceed-registration-btn" class="btn-primary">Proceed to Registration</a>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../js/courses.js"></script>
+</body>
+</html>
