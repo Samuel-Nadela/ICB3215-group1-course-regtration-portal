@@ -1,29 +1,22 @@
+import { renderCoursesView, clearSelectedUnits } from "./courses.js";
+
 const STORAGE_KEYS = {
   THEME: "eduportal_theme",
   CURRENT_USER: "eduportal_current_student"
 };
-
-// updating nav-link
-const subnavLinks = document.querySelectorAll(".subnav-link");
-
-subnavLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    subnavLinks.forEach((item) => {
-      item.classList.remove("is-active");
-      item.removeAttribute("aria-current");
-    });
-    link.classList.add("is-active");
-    link.setAttribute("aria-current", "page");
-  });
-});
 
 let portalData = {
   registrationPeriod: null,
   students: []
 };
 
+let currentView = "dashboard";
+
 const htmlEl = document.documentElement;
 const themeToggleBtn = document.getElementById("themeToggle");
+const modulePill = document.getElementById("modulePill");
+const viewContainer = document.getElementById("viewContainer");
+const subnavLinks = document.querySelectorAll(".subnav-link[data-view]");
 
 const authControls = document.getElementById("authControls");
 const studentProfile = document.getElementById("studentProfile");
@@ -48,7 +41,15 @@ async function sha256Hex(text) {
     .join("");
 }
 
-// Initialize the theme based on saved preference
+function getCurrentStudent() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || "null");
+  } catch {
+    return null;
+  }
+}
+
+// Theme management
 function initTheme() {
   const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "light";
   applyTheme(savedTheme);
@@ -57,18 +58,105 @@ function initTheme() {
 function applyTheme(theme) {
   htmlEl.setAttribute("data-theme", theme);
   localStorage.setItem(STORAGE_KEYS.THEME, theme);
-  themeToggleBtn.setAttribute(
-    "aria-label",
-    theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-  );
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
 }
 
-themeToggleBtn.addEventListener("click", () => {
+themeToggleBtn?.addEventListener("click", () => {
   const current = htmlEl.getAttribute("data-theme");
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
-// data loader function form the json file <student.json> and store the data in the portalData object
+function openLoginModal() {
+  if (!loginModal) return;
+  authError.hidden = true;
+  loginModal.showModal();
+}
+
+// Navigation without full page reload
+function setActiveNav(viewName) {
+  subnavLinks.forEach((link) => {
+    const isActive = link.dataset.view === viewName;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+function renderDashboardView() {
+  const student = getCurrentStudent();
+  if (modulePill) modulePill.textContent = "Student Portal";
+
+  if (!student) {
+    viewContainer.innerHTML = `
+      <section class="page-intro">
+        <h1>Welcome to the JOOUST Student Portal</h1>
+        <p>Sign in with your registration number to browse units for your admitted program and complete semester registration.</p>
+      </section>
+      <button type="button" id="dashSignInBtn" class="btn-primary">Sign In</button>
+    `;
+    viewContainer.querySelector("#dashSignInBtn")?.addEventListener("click", openLoginModal);
+    return;
+  }
+
+  viewContainer.innerHTML = `
+    <section class="page-intro">
+      <h1>Welcome back, ${student.name}</h1>
+      <p>${student.major} &bull; ${student.standing} &bull; Reg No: ${student.regNo}</p>
+    </section>
+    <div class="selection-bar">
+      <p>Ready to pick your units for this semester?</p>
+      <button type="button" id="goToCoursesBtn" class="btn-primary">Browse Units</button>
+    </div>
+  `;
+  viewContainer.querySelector("#goToCoursesBtn")?.addEventListener("click", () => {
+    switchView("courses");
+  });
+}
+
+async function switchView(viewName) {
+  currentView = viewName;
+  setActiveNav(viewName);
+  window.location.hash = viewName;
+
+  if (viewName === "courses") {
+    if (modulePill) modulePill.textContent = "Courses & Units";
+    await renderCoursesView(viewContainer, getCurrentStudent(), {
+      onRequireLogin: openLoginModal
+    });
+    return;
+  }
+
+  if (viewName === "dashboard") {
+    renderDashboardView();
+    return;
+  }
+
+  if (modulePill) modulePill.textContent = "Student Portal";
+  viewContainer.innerHTML = `
+    <section class="page-intro">
+      <h1>${viewName.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())}</h1>
+      <p>This section is coming soon.</p>
+    </section>
+  `;
+}
+
+subnavLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const targetView = link.dataset.view;
+    if (targetView) switchView(targetView);
+  });
+});
+
+// Load student.json and restore session
 async function loadPortalData() {
   try {
     const response = await fetch("../data/student.json");
@@ -80,13 +168,17 @@ async function loadPortalData() {
 
     renderRegistrationBanner(portalData.registrationPeriod);
     restoreSession();
+
+    const initialView = window.location.hash.replace("#", "") || "dashboard";
+    const validViews = ["dashboard", "courses", "degree-progress", "help-support"];
+    switchView(validViews.includes(initialView) ? initialView : "dashboard");
   } catch (err) {
-    console.error("Failed to fetch students.json:", err);
+    console.error("Failed to fetch student.json:", err);
   }
 }
 
 function renderRegistrationBanner(period) {
-  if (!period) return;
+  if (!period || !statusBannerText) return;
   statusBannerText.innerHTML = `
     <strong>Registration Open &mdash; ${period.semester}</strong>
     <span class="dot">&bull;</span>
@@ -97,9 +189,7 @@ function renderRegistrationBanner(period) {
 }
 
 function restoreSession() {
-  const savedUser = JSON.parse(
-    localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || "null"
-  );
+  const savedUser = getCurrentStudent();
   if (savedUser) {
     renderLoggedInStudent(savedUser);
   } else {
@@ -121,17 +211,13 @@ function renderLoggedOutState() {
   studentProfile.hidden = true;
 }
 
-openLoginBtn.addEventListener("click", () => {
-  authError.hidden = true;
-  loginModal.showModal();
-});
-
-closeModalBtn.addEventListener("click", () => loginModal.close());
-loginModal.addEventListener("click", (e) => {
+openLoginBtn?.addEventListener("click", openLoginModal);
+closeModalBtn?.addEventListener("click", () => loginModal.close());
+loginModal?.addEventListener("click", (e) => {
   if (e.target === loginModal) loginModal.close();
 });
 
-loginForm.addEventListener("submit", async (e) => {
+loginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const regNo = document.getElementById("loginRegNo").value.trim().toLowerCase();
   const password = document.getElementById("loginPassword").value;
@@ -147,17 +233,20 @@ loginForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  // Omit passwordHash from stored session object
   const { passwordHash, ...sessionStudent } = matchedStudent;
   localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(sessionStudent));
+  clearSelectedUnits(); 
   renderLoggedInStudent(sessionStudent);
   loginForm.reset();
   loginModal.close();
+  switchView(currentView);
 });
 
-logoutBtn.addEventListener("click", () => {
+logoutBtn?.addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+  clearSelectedUnits();
   renderLoggedOutState();
+  switchView(currentView);
 });
 
 initTheme();

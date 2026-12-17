@@ -1,243 +1,67 @@
 const DATA_URL = "../data/courses.json";
-const STORAGE_KEY = "icb3215_selected_units";
+export const SELECTED_UNITS_SESSION_KEY = "icb3215_selected_units";
 
 const PROGRAM_ALIASES = {
   cs: ["cs", "computer science", "bsc computer science"],
-  csf: ["csf", "computer security and forensics", "bsc computer security and forensics"],
+  csf: [
+    "csf",
+    "computer security and forensics",
+    "computer security & forensics",
+    "bsc computer security and forensics",
+    "bsc computer security & forensics"
+  ],
   se: ["se", "software engineering", "bsc software engineering"],
-  it: ["it", "information technology", "bsc information technology"],
+  it: ["it", "information technology", "bsc information technology"]
 };
 
 const state = {
+  programs: [],
   units: [],
-  selectedCodes: new Set(),
+  selectedUnitsMap: new Map() // unitCode -> full unit object
 };
 
-const els = {
-  themeToggle: document.getElementById("themeToggle"),
-  programSelect: document.getElementById("program-select"),
-  yearSelect: document.getElementById("year-select"),
-  semesterSelect: document.getElementById("semester-select"),
-  resetBtn: document.getElementById("reset-filters-btn"),
-  unitsContainer: document.getElementById("units-container"),
-  selectedCount: document.getElementById("selected-count"),
-  proceedBtn: document.getElementById("proceed-registration-btn"),
-};
+export function normalizeProgramKey(value) {
+  const cleaned = String(value || "")
+    .trim()
+    .toLowerCase()
+    .replaceAll("&", "and")
+    .replace(/\s+/g, " ");
 
-function initThemeToggle() {
-  if (!els.themeToggle) return;
-  els.themeToggle.addEventListener("click", () => {
-    const html = document.documentElement;
-    const current = html.getAttribute("data-theme") || "light";
-    const next = current === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    els.themeToggle.setAttribute(
-      "aria-label",
-      next === "dark" ? "Switch to light mode" : "Switch to dark mode"
-    );
-  });
-}
-
-function loadSavedSelection() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    if (Array.isArray(raw)) {
-      raw.forEach((entry) => {
-        const code = typeof entry === "string" ? entry : entry?.code;
-        if (code) state.selectedCodes.add(String(code));
-      });
-    }
-  } catch {
-    state.selectedCodes.clear();
-  }
-}
-
-function saveSelection() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.selectedCodes]));
-}
-
-function normalizeProgramKey(value) {
-  const cleaned = String(value || "").trim().toLowerCase();
   for (const [key, aliases] of Object.entries(PROGRAM_ALIASES)) {
-    if (aliases.includes(cleaned)) return key;
+    const normalizedAliases = aliases.map((a) =>
+      a.replaceAll("&", "and").replace(/\s+/g, " ")
+    );
+    if (normalizedAliases.includes(cleaned)) return key;
   }
   return cleaned;
 }
 
-function extractUnits(data) {
-  const list = [];
-
-  const addUnit = (u, prog = "", yr = null, sem = null) => {
-    if (!u || typeof u !== "object") return;
-    const code = String(u.code || u.unit_code || u.unitCode || u.id || "").trim();
-    const title = String(u.title || u.name || u.unit_name || u.unitName || code).trim();
-    if (!code) return;
-
-    const rawProg = u.program || u.program_code || u.programCode || u.course || prog || "";
-    const programKey = normalizeProgramKey(rawProg);
-    const year = Number(u.year ?? yr ?? 1);
-    const semester = Number(u.semester ?? u.sem ?? sem ?? 1);
-    const credits = u.credits ?? u.credit_units ?? u.units ?? null;
-
-    list.push({
-      code,
-      title,
-      programKey,
-      year: Number.isNaN(year) ? 1 : year,
-      semester: Number.isNaN(semester) ? 1 : semester,
-      credits,
-    });
-  };
-
-  if (Array.isArray(data)) {
-    data.forEach((item) => {
-      if (item && Array.isArray(item.units)) {
-        item.units.forEach((u) => addUnit(u, item.program || item.code || item.name, item.year, item.semester));
-      } else {
-        addUnit(item);
-      }
-    });
-    return list;
-  }
-
-  if (data && typeof data === "object") {
-    if (Array.isArray(data.units)) {
-      data.units.forEach((u) => addUnit(u));
-    }
-
-    const containers = data.programs || data.courses || null;
-    if (Array.isArray(containers)) {
-      containers.forEach((progObj) => {
-        const progId = progObj.id || progObj.code || progObj.program || progObj.name || "";
-        if (Array.isArray(progObj.units)) {
-          progObj.units.forEach((u) => addUnit(u, progId, progObj.year, progObj.semester));
-        }
-        if (Array.isArray(progObj.years)) {
-          progObj.years.forEach((yrObj) => {
-            const yrNum = yrObj.year ?? yrObj.level ?? 1;
-            if (Array.isArray(yrObj.units)) {
-              yrObj.units.forEach((u) => addUnit(u, progId, yrNum, yrObj.semester));
-            }
-            if (Array.isArray(yrObj.semesters)) {
-              yrObj.semesters.forEach((semObj) => {
-                const semNum = semObj.semester ?? semObj.sem ?? 1;
-                const semUnits = Array.isArray(semObj.units) ? semObj.units : Array.isArray(semObj) ? semObj : [];
-                semUnits.forEach((u) => addUnit(u, progId, yrNum, semNum));
-              });
-            }
-          });
-        }
-      });
-    } else if (containers && typeof containers === "object") {
-      // Handles object maps like { cs: { "1": { "1": [ ... ] } } } or { cs: [ ... ] }
-      Object.entries(containers).forEach(([progKey, progVal]) => {
-        if (Array.isArray(progVal)) {
-          progVal.forEach((u) => addUnit(u, progKey));
-        } else if (progVal && typeof progVal === "object") {
-          if (Array.isArray(progVal.units)) {
-            progVal.units.forEach((u) => addUnit(u, progKey, progVal.year, progVal.semester));
-          }
-          Object.entries(progVal).forEach(([yrKey, yrVal]) => {
-            if (yrKey === "units") return;
-            const yrNum = Number(yrKey.replace(/\D+/g, "")) || null;
-            if (Array.isArray(yrVal)) {
-              yrVal.forEach((u) => addUnit(u, progKey, yrNum));
-            } else if (yrVal && typeof yrVal === "object") {
-              Object.entries(yrVal).forEach(([semKey, semUnits]) => {
-                const semNum = Number(semKey.replace(/\D+/g, "")) || null;
-                if (Array.isArray(semUnits)) {
-                  semUnits.forEach((u) => addUnit(u, progKey, yrNum, semNum));
-                }
-              });
-            }
-          });
+function loadSessionSelection() {
+  state.selectedUnitsMap.clear();
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(SELECTED_UNITS_SESSION_KEY) || "[]");
+    if (Array.isArray(raw)) {
+      raw.forEach((entry) => {
+        if (entry && entry.code) {
+          state.selectedUnitsMap.set(entry.code, entry);
         }
       });
     }
-  }
-
-  return list;
-}
-
-function getFilteredUnits() {
-  const progVal = els.programSelect?.value || "all";
-  const yearVal = els.yearSelect?.value || "all";
-  const semVal = els.semesterSelect?.value || "all";
-
-  return state.units.filter((unit) => {
-    const matchesProg = progVal === "all" || unit.programKey === progVal || !unit.programKey;
-    const matchesYear = yearVal === "all" || unit.year === Number(yearVal);
-    const matchesSem = semVal === "all" || unit.semester === Number(semVal);
-    return matchesProg && matchesYear && matchesSem;
-  });
-}
-
-function renderUnits() {
-  if (!els.unitsContainer) return;
-
-  const filtered = getFilteredUnits();
-  els.unitsContainer.innerHTML = "";
-
-  if (filtered.length === 0) {
-    els.unitsContainer.innerHTML = `<p class="unit-meta">No units match the selected filters.</p>`;
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-
-  filtered.forEach((unit) => {
-    const isSelected = state.selectedCodes.has(unit.code);
-    const card = document.createElement("article");
-    card.className = `unit-card${isSelected ? " is-selected" : ""}`;
-
-    const meta = [`Year ${unit.year}`, `Semester ${unit.semester}`];
-    if (unit.credits) meta.push(`${unit.credits} Credits`);
-
-    card.innerHTML = `
-      <div>
-        <span class="unit-code">${escapeText(unit.code)}</span>
-        <h3 class="unit-title">${escapeText(unit.title)}</h3>
-        <div class="unit-meta">${escapeText(meta.join(" · "))}</div>
-      </div>
-      <button type="button" class="btn-secondary" aria-pressed="${isSelected}">
-        ${isSelected ? "Selected" : "Select Unit"}
-      </button>
-    `;
-
-    card.querySelector("button").addEventListener("click", () => {
-      if (state.selectedCodes.has(unit.code)) {
-        state.selectedCodes.delete(unit.code);
-      } else {
-        state.selectedCodes.add(unit.code);
-      }
-      saveSelection();
-      renderUnits();
-      updateSelectedCount();
-    });
-
-    fragment.appendChild(card);
-  });
-
-  els.unitsContainer.appendChild(fragment);
-}
-
-function updateSelectedCount() {
-  if (els.selectedCount) {
-    els.selectedCount.textContent = String(state.selectedCodes.size);
+  } catch {
+    state.selectedUnitsMap.clear();
   }
 }
 
-function bindFilterEvents() {
-  [els.programSelect, els.yearSelect, els.semesterSelect].forEach((select) => {
-    select?.addEventListener("change", renderUnits);
-  });
+function saveSessionSelection() {
+  sessionStorage.setItem(
+    SELECTED_UNITS_SESSION_KEY,
+    JSON.stringify([...state.selectedUnitsMap.values()])
+  );
+}
 
-  els.resetBtn?.addEventListener("click", () => {
-    if (els.programSelect) els.programSelect.value = "all";
-    if (els.yearSelect) els.yearSelect.value = "all";
-    if (els.semesterSelect) els.semesterSelect.value = "all";
-    renderUnits();
-  });
+export function clearSelectedUnits() {
+  state.selectedUnitsMap.clear();
+  sessionStorage.removeItem(SELECTED_UNITS_SESSION_KEY);
 }
 
 function escapeText(value) {
@@ -249,25 +73,219 @@ function escapeText(value) {
     .replaceAll("'", "&#39;");
 }
 
-async function init() {
-  initThemeToggle();
-  loadSavedSelection();
-  updateSelectedCount();
-  bindFilterEvents();
+async function fetchCoursesData() {
+  if (state.units.length > 0) return;
 
-  try {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const jsonData = await response.json();
-    state.units = extractUnits(jsonData);
-    renderUnits();
-  } catch (err) {
-    if (els.unitsContainer) {
-      els.unitsContainer.innerHTML = `<p class="unit-meta">Failed to load ${escapeText(DATA_URL)} (${escapeText(err.message)}).</p>`;
-    }
+  const response = await fetch(DATA_URL);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
   }
+  const jsonData = await response.json();
+  const programsArray = Array.isArray(jsonData) ? jsonData : [];
+
+  state.programs = programsArray.map((p) => ({
+    id: normalizeProgramKey(p.id || p.name),
+    name: p.name
+  }));
+
+  state.units = programsArray.flatMap((prog) => {
+    const programKey = normalizeProgramKey(prog.id || prog.name);
+    const programName = prog.name || programKey.toUpperCase();
+    return (prog.units || []).map((u) => ({
+      code: String(u.code).trim(),
+      title: String(u.title).trim(),
+      creditHours: Number(u.creditHours ?? u.credits ?? 3),
+      year: Number(u.year ?? 1),
+      semester: Number(u.semester ?? 1),
+      programKey,
+      programName
+    }));
+  });
 }
 
-document.addEventListener("DOMContentLoaded", init);
+function parseStanding(standingText = "") {
+  const yearMatch = standingText.match(/Year\s*(\d+)/i);
+  const semMatch = standingText.match(/Semester\s*(\d+)/i);
+  return {
+    year: yearMatch ? yearMatch[1] : "all",
+    semester: semMatch ? semMatch[1] : "all"
+  };
+}
+
+/**
+ * Rendering the Browse Units view inside the provided container element. */
+export async function renderCoursesView(container, student, { onRequireLogin } = {}) {
+  if (!container) return;
+
+  // Enforce login
+  if (!student) {
+    container.innerHTML = `
+      <section class="page-intro">
+        <h1>Sign In Required</h1>
+        <p>Please sign in with your registration number to browse and select units for your admitted program.</p>
+      </section>
+      <button type="button" id="promptSignInBtn" class="btn-primary">Sign In</button>
+    `;
+    container.querySelector("#promptSignInBtn")?.addEventListener("click", () => {
+      if (typeof onRequireLogin === "function") onRequireLogin();
+    });
+    return;
+  }
+
+  const admittedProgramKey = normalizeProgramKey(student.major);
+  const { year: defaultYear, semester: defaultSemester } = parseStanding(student.standing);
+
+  container.innerHTML = `
+    <section class="page-intro">
+      <h1>Programs &amp; Semester Units</h1>
+      <p>Showing units for your admitted program: <strong>${escapeText(student.major)}</strong> (${escapeText(student.standing)}).</p>
+    </section>
+
+    <section class="filters-bar" aria-label="Filter Units">
+      <div class="filter-group">
+        <label for="program-select">Admitted Program</label>
+        <select id="program-select" name="program" disabled>
+          <option value="${escapeText(admittedProgramKey)}">${escapeText(student.major)}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="year-select">Year of Study</label>
+        <select id="year-select" name="year">
+          <option value="all">All Years</option>
+          <option value="1">Year 1</option>
+          <option value="2">Year 2</option>
+          <option value="3">Year 3</option>
+          <option value="4">Year 4</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="semester-select">Semester</label>
+        <select id="semester-select" name="semester">
+          <option value="all">All Semesters</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-filters-btn" class="btn-secondary">Reset</button>
+    </section>
+
+    <section class="courses-content">
+      <div id="units-container" class="units-grid" aria-live="polite">
+        <p class="unit-meta">Loading units...</p>
+      </div>
+
+      <aside class="selection-bar" aria-label="Selected Units Summary">
+        <p><span id="selected-count">0</span> unit(s) selected &bull; <span id="selected-credits">0</span> credit hour(s)</p>
+        <a href="registration.html" id="proceed-registration-btn" class="btn-primary">Proceed to Registration</a>
+      </aside>
+    </section>
+  `;
+
+  const yearSelect = container.querySelector("#year-select");
+  const semesterSelect = container.querySelector("#semester-select");
+  const resetBtn = container.querySelector("#reset-filters-btn");
+  const unitsContainer = container.querySelector("#units-container");
+  const selectedCountEl = container.querySelector("#selected-count");
+  const selectedCreditsEl = container.querySelector("#selected-credits");
+  const proceedBtn = container.querySelector("#proceed-registration-btn");
+
+  if (yearSelect) yearSelect.value = defaultYear;
+  if (semesterSelect) semesterSelect.value = defaultSemester;
+
+  loadSessionSelection();
+
+  // Drop any previously selected units that do not belong to the current student's admitted program
+  for (const [code, unit] of state.selectedUnitsMap.entries()) {
+    if (unit.programKey !== admittedProgramKey) {
+      state.selectedUnitsMap.delete(code);
+    }
+  }
+  saveSessionSelection();
+
+  function updateSummary() {
+    const selected = [...state.selectedUnitsMap.values()];
+    const totalCredits = selected.reduce((sum, u) => sum + Number(u.creditHours || 0), 0);
+    if (selectedCountEl) selectedCountEl.textContent = String(selected.length);
+    if (selectedCreditsEl) selectedCreditsEl.textContent = String(totalCredits);
+  }
+
+  function renderGrid() {
+    const yearVal = yearSelect?.value || "all";
+    const semVal = semesterSelect?.value || "all";
+
+    const filtered = state.units.filter((unit) => {
+      const matchesProg = unit.programKey === admittedProgramKey;
+      const matchesYear = yearVal === "all" || unit.year === Number(yearVal);
+      const matchesSem = semVal === "all" || unit.semester === Number(semVal);
+      return matchesProg && matchesYear && matchesSem;
+    });
+
+    unitsContainer.innerHTML = "";
+
+    if (filtered.length === 0) {
+      unitsContainer.innerHTML = `<p class="unit-meta">No units match the selected filters.</p>`;
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    filtered.forEach((unit) => {
+      const isSelected = state.selectedUnitsMap.has(unit.code);
+      const card = document.createElement("article");
+      card.className = `unit-card${isSelected ? " is-selected" : ""}`;
+
+      card.innerHTML = `
+        <div>
+          <span class="unit-code">${escapeText(unit.code)}</span>
+          <h3 class="unit-title">${escapeText(unit.title)}</h3>
+          <div class="unit-meta">${escapeText(`Year ${unit.year} · Semester ${unit.semester} · ${unit.creditHours} Credits`)}</div>
+        </div>
+        <button type="button" class="btn-secondary" aria-pressed="${isSelected}">
+          ${isSelected ? "Selected" : "Select Unit"}
+        </button>
+      `;
+
+      card.querySelector("button").addEventListener("click", () => {
+        if (state.selectedUnitsMap.has(unit.code)) {
+          state.selectedUnitsMap.delete(unit.code);
+        } else {
+          state.selectedUnitsMap.set(unit.code, unit);
+        }
+        saveSessionSelection();
+        renderGrid();
+        updateSummary();
+      });
+
+      fragment.appendChild(card);
+    });
+
+    unitsContainer.appendChild(fragment);
+  }
+
+  yearSelect?.addEventListener("change", renderGrid);
+  semesterSelect?.addEventListener("change", renderGrid);
+  resetBtn?.addEventListener("click", () => {
+    if (yearSelect) yearSelect.value = defaultYear;
+    if (semesterSelect) semesterSelect.value = defaultSemester;
+    renderGrid();
+  });
+
+  proceedBtn?.addEventListener("click", (e) => {
+    if (state.selectedUnitsMap.size === 0) {
+      e.preventDefault();
+      alert("Please select at least one unit before proceeding to registration.");
+      return;
+    }
+    saveSessionSelection();
+  });
+
+  try {
+    await fetchCoursesData();
+    updateSummary();
+    renderGrid();
+  } catch (err) {
+    unitsContainer.innerHTML = `<p class="unit-meta">Failed to load ${escapeText(DATA_URL)} (${escapeText(err.message)}).</p>`;
+  }
+}
