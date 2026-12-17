@@ -393,8 +393,8 @@ body {
 }
 
 .form-hint {
-  margin: 0;
-  font-size: 0.78rem;
+  margin: 0;r
+  font-size: 0.78rem;r
   color: var(--text-muted);
 }
 
@@ -434,3 +434,4 @@ body {
   .student-sub, .module-pill, .brand-divider { display: none; }
   .subnav, .status-band { padding-left: 1rem; padding-right: 1rem; }
 }
+
