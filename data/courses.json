@@ -3,162 +3,808 @@
     "id": "cs",
     "name": "Computer Science",
     "units": [
-      { "code": "ICS 1101", "title": "Introduction to Programming", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "ICS 1102", "title": "Discrete Structures", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "ICS 1103", "title": "Computer Organization", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "ICS 1201", "title": "Data Structures and Algorithms", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "ICS 1202", "title": "Object-Oriented Programming", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "ICS 1203", "title": "Introduction to Databases", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "ICS 1204", "title": "Software Engineering Basics", "creditHours": 3, "year": 1, "semester": 2 }
+      {
+        "code": "ICS 1101",
+        "title": "Introduction to Programming",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "ICS 1102",
+        "title": "Discrete Structures",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "ICS 1103",
+        "title": "Computer Organization",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "ICS 1201",
+        "title": "Data Structures and Algorithms",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "ICS 1202",
+        "title": "Object-Oriented Programming",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "ICS 1203",
+        "title": "Introduction to Databases",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "ICS 1204",
+        "title": "Software Engineering Basics",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "ICS 2101",
+        "title": "Design and Analysis of Algorithms",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "ICS 2102",
+        "title": "Computer Architecture",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "ICS 2103",
+        "title": "Probability and Statistics for Computing",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "ICS 2201",
+        "title": "Operating Systems",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "ICS 2202",
+        "title": "Database Management Systems",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "ICS 2203",
+        "title": "Computer Networks",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "ICS 2204",
+        "title": "Principles of Programming Languages",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "ICS 3101",
+        "title": "Artificial Intelligence Fundamentals",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "ICS 3102",
+        "title": "Theory of Computation",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "ICS 3103",
+        "title": "Compiler Design",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "ICS 3201",
+        "title": "Distributed Systems",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "ICS 3202",
+        "title": "Machine Learning",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "ICS 3203",
+        "title": "Computer Graphics",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "ICS 3204",
+        "title": "Research Methods in Computing",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "ICS 4101",
+        "title": "Cloud Computing and Virtualization",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "ICS 4102",
+        "title": "Information Security and Cryptography",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "ICS 4103",
+        "title": "Human-Computer Interaction",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "ICS 4201",
+        "title": "Capstone Project",
+        "creditHours": 4,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "ICS 4202",
+        "title": "Big Data Analytics",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "ICS 4203",
+        "title": "Professional Ethics in Computing",
+        "creditHours": 2,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "ICS 4204",
+        "title": "Emerging Topics in Computer Science",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      }
     ]
   },
   {
     "id": "csf",
     "name": "Computer Security and Forensics",
     "units": [
-      { "code": "CSF 1101", "title": "Foundations of Computing", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "CSF 1102", "title": "Discrete Mathematics", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "CSF 1103", "title": "Introduction to Computer Security", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "CSF 1201", "title": "Digital Forensics Fundamentals", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "CSF 1202", "title": "Networking Basics", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "CSF 1203", "title": "Operating Systems Overview", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "CSF 1204", "title": "Database Concepts", "creditHours": 3, "year": 1, "semester": 2 }
+      {
+        "code": "CSF 1101",
+        "title": "Foundations of Computing",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "CSF 1102",
+        "title": "Discrete Mathematics",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "CSF 1103",
+        "title": "Introduction to Computer Security",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "CSF 1201",
+        "title": "Digital Forensics Fundamentals",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "CSF 1202",
+        "title": "Networking Basics",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "CSF 1203",
+        "title": "Operating Systems Overview",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "CSF 1204",
+        "title": "Database Concepts",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "CSF 2101",
+        "title": "Operating Systems",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "CSF 2102",
+        "title": "Database Administration",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "CSF 2103",
+        "title": "Computer Forensics I",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "CSF 2201",
+        "title": "Network Design and Implementation",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "CSF 2202",
+        "title": "TCP/IP Network Administration",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "CSF 2203",
+        "title": "Web Application Technologies",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "CSF 2204",
+        "title": "Introduction to Number Theory",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "CSF 3101",
+        "title": "Applied Cryptography",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "CSF 3102",
+        "title": "Network Security and Defense",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "CSF 3103",
+        "title": "Computer Forensics II",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "CSF 3201",
+        "title": "Malware Analysis and Reverse Engineering",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "CSF 3202",
+        "title": "Mobile and Cloud Forensics",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "CSF 3203",
+        "title": "Ethical Hacking and Penetration Testing",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "CSF 3204",
+        "title": "Digital Evidence and Cyber Law",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "CSF 4101",
+        "title": "Incident Response and Threat Hunting",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "CSF 4102",
+        "title": "Security Operations Center (SOC) Management",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "CSF 4103",
+        "title": "Enterprise Risk and Governance",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "CSF 4201",
+        "title": "Forensics and Security Capstone Project",
+        "creditHours": 4,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "CSF 4202",
+        "title": "Memory and File System Forensics",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "CSF 4203",
+        "title": "Industrial Attachment / Practicum",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "CSF 4204",
+        "title": "Advanced Cyber Threat Intelligence",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      }
     ]
   },
   {
     "id": "se",
     "name": "Software Engineering",
     "units": [
-      { "code": "SE 1101", "title": "Fundamentals of Software Development", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "SE 1102", "title": "Programming Logic and Problem Solving", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "SE 1103", "title": "Computing Mathematics I", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "SE 1201", "title": "Software Requirements Analysis", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "SE 1202", "title": "Version Control and Team Workflows", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "SE 1203", "title": "Web Foundations", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "SE 1204", "title": "Database Design Fundamentals", "creditHours": 3, "year": 1, "semester": 2 }
+      {
+        "code": "SE 1101",
+        "title": "Fundamentals of Software Development",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "SE 1102",
+        "title": "Programming Logic and Problem Solving",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "SE 1103",
+        "title": "Computing Mathematics I",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "SE 1201",
+        "title": "Software Requirements Analysis",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "SE 1202",
+        "title": "Version Control and Team Workflows",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "SE 1203",
+        "title": "Web Foundations",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "SE 1204",
+        "title": "Database Design Fundamentals",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "SE 2101",
+        "title": "Software Requirements Engineering",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "SE 2102",
+        "title": "Object-Oriented Analysis and Design",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "SE 2103",
+        "title": "User Interface and Experience Design",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "SE 2201",
+        "title": "Software Architecture and Design Patterns",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "SE 2202",
+        "title": "Software Testing and Quality Assurance",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "SE 2203",
+        "title": "Relational Database Systems",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "SE 2204",
+        "title": "Agile Software Development Practices",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "SE 3101",
+        "title": "Full-Stack Web Engineering",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "SE 3102",
+        "title": "Mobile Application Engineering",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "SE 3103",
+        "title": "API Design and Microservices",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "SE 3201",
+        "title": "DevOps and Continuous Delivery",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "SE 3202",
+        "title": "Software Project Management",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "SE 3203",
+        "title": "Secure Software Engineering",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "SE 3204",
+        "title": "Distributed Application Design",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "SE 4101",
+        "title": "Enterprise Software Systems",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "SE 4102",
+        "title": "Software Metrics and Maintenance",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "SE 4103",
+        "title": "Cloud-Native Engineering",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "SE 4201",
+        "title": "Software Engineering Capstone",
+        "creditHours": 4,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "SE 4202",
+        "title": "Performance and Reliability Engineering",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "SE 4203",
+        "title": "Software Engineering Ethics and Practice",
+        "creditHours": 2,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "SE 4204",
+        "title": "Modern Frameworks and Tooling",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      }
     ]
   },
   {
     "id": "it",
     "name": "Information Technology",
     "units": [
-      { "code": "BIT 1101", "title": "Information Systems Fundamentals", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "BIT 1102", "title": "Computer Hardware and Troubleshooting", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "BIT 1103", "title": "Business Mathematics for IT", "creditHours": 3, "year": 1, "semester": 1 },
-      { "code": "BIT 1201", "title": "Computer Networks Fundamentals", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "BIT 1202", "title": "Systems Administration Basics", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "BIT 1203", "title": "Introduction to Web Technologies", "creditHours": 3, "year": 1, "semester": 2 },
-      { "code": "BIT 1204", "title": "IT Project Management Basics", "creditHours": 3, "year": 1, "semester": 2 }
-    ]
-  }
-]
-[
-  {
-    "id": "cs",
-    "name": "Computer Science",
-    "units": [
-      { "code": "ICS 2101", "title": "Design and Analysis of Algorithms", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "ICS 2102", "title": "Computer Architecture", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "ICS 2103", "title": "Probability and Statistics for Computing", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "ICS 2201", "title": "Operating Systems", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "ICS 2202", "title": "Database Management Systems", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "ICS 2203", "title": "Computer Networks", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "ICS 2204", "title": "Principles of Programming Languages", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "ICS 3101", "title": "Artificial Intelligence Fundamentals", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "ICS 3102", "title": "Theory of Computation", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "ICS 3103", "title": "Compiler Design", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "ICS 3201", "title": "Distributed Systems", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "ICS 3202", "title": "Machine Learning", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "ICS 3203", "title": "Computer Graphics", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "ICS 3204", "title": "Research Methods in Computing", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "ICS 4101", "title": "Cloud Computing and Virtualization", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "ICS 4102", "title": "Information Security and Cryptography", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "ICS 4103", "title": "Human-Computer Interaction", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "ICS 4201", "title": "Capstone Project", "creditHours": 4, "year": 4, "semester": 2 },
-      { "code": "ICS 4202", "title": "Big Data Analytics", "creditHours": 3, "year": 4, "semester": 2 },
-      { "code": "ICS 4203", "title": "Professional Ethics in Computing", "creditHours": 2, "year": 4, "semester": 2 },
-      { "code": "ICS 4204", "title": "Emerging Topics in Computer Science", "creditHours": 3, "year": 4, "semester": 2 }
-    ]
-  },
-  {
-    "id": "csf",
-    "name": "Computer Security and Forensics",
-    "units": [
-      { "code": "CSF 2101", "title": "Operating Systems", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "CSF 2102", "title": "Database Administration", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "CSF 2103", "title": "Computer Forensics I", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "CSF 2201", "title": "Network Design and Implementation", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "CSF 2202", "title": "TCP/IP Network Administration", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "CSF 2203", "title": "Web Application Technologies", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "CSF 2204", "title": "Introduction to Number Theory", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "CSF 3101", "title": "Applied Cryptography", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "CSF 3102", "title": "Network Security and Defense", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "CSF 3103", "title": "Computer Forensics II", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "CSF 3201", "title": "Malware Analysis and Reverse Engineering", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "CSF 3202", "title": "Mobile and Cloud Forensics", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "CSF 3203", "title": "Ethical Hacking and Penetration Testing", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "CSF 3204", "title": "Digital Evidence and Cyber Law", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "CSF 4101", "title": "Incident Response and Threat Hunting", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "CSF 4102", "title": "Security Operations Center (SOC) Management", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "CSF 4103", "title": "Enterprise Risk and Governance", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "CSF 4201", "title": "Forensics and Security Capstone Project", "creditHours": 4, "year": 4, "semester": 2 },
-      { "code": "CSF 4202", "title": "Memory and File System Forensics", "creditHours": 3, "year": 4, "semester": 2 },
-      { "code": "CSF 4203", "title": "Industrial Attachment / Practicum", "creditHours": 3, "year": 4, "semester": 2 },
-      { "code": "CSF 4204", "title": "Advanced Cyber Threat Intelligence", "creditHours": 3, "year": 4, "semester": 2 }
-    ]
-  },
-  {
-    "id": "se",
-    "name": "Software Engineering",
-    "units": [
-      { "code": "SE 2101", "title": "Software Requirements Engineering", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "SE 2102", "title": "Object-Oriented Analysis and Design", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "SE 2103", "title": "User Interface and Experience Design", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "SE 2201", "title": "Software Architecture and Design Patterns", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "SE 2202", "title": "Software Testing and Quality Assurance", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "SE 2203", "title": "Relational Database Systems", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "SE 2204", "title": "Agile Software Development Practices", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "SE 3101", "title": "Full-Stack Web Engineering", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "SE 3102", "title": "Mobile Application Engineering", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "SE 3103", "title": "API Design and Microservices", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "SE 3201", "title": "DevOps and Continuous Delivery", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "SE 3202", "title": "Software Project Management", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "SE 3203", "title": "Secure Software Engineering", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "SE 3204", "title": "Distributed Application Design", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "SE 4101", "title": "Enterprise Software Systems", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "SE 4102", "title": "Software Metrics and Maintenance", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "SE 4103", "title": "Cloud-Native Engineering", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "SE 4201", "title": "Software Engineering Capstone", "creditHours": 4, "year": 4, "semester": 2 },
-      { "code": "SE 4202", "title": "Performance and Reliability Engineering", "creditHours": 3, "year": 4, "semester": 2 },
-      { "code": "SE 4203", "title": "Software Engineering Ethics and Practice", "creditHours": 2, "year": 4, "semester": 2 },
-      { "code": "SE 4204", "title": "Modern Frameworks and Tooling", "creditHours": 3, "year": 4, "semester": 2 }
-    ]
-  },
-  {
-    "id": "it",
-    "name": "Information Technology",
-    "units": [
-      { "code": "BIT 2101", "title": "Systems Analysis and Design", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "BIT 2102", "title": "Database Systems Administration", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "BIT 2103", "title": "Enterprise Networking", "creditHours": 3, "year": 2, "semester": 1 },
-      { "code": "BIT 2201", "title": "Server and Cloud Administration", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "BIT 2202", "title": "Information Security Fundamentals", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "BIT 2203", "title": "Web and Mobile Application Basics", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "BIT 2204", "title": "IT Service Management", "creditHours": 3, "year": 2, "semester": 2 },
-      { "code": "BIT 3101", "title": "Network Infrastructure and Routing", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "BIT 3102", "title": "Linux and Windows System Administration", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "BIT 3103", "title": "Enterprise Data Management", "creditHours": 3, "year": 3, "semester": 1 },
-      { "code": "BIT 3201", "title": "Cloud Architecture and Services", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "BIT 3202", "title": "Cybersecurity and Compliance", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "BIT 3203", "title": "E-Commerce and Enterprise Portals", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "BIT 3204", "title": "IT Audit and Controls", "creditHours": 3, "year": 3, "semester": 2 },
-      { "code": "BIT 4101", "title": "IT Governance and Strategy", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "BIT 4102", "title": "Unified Communications and VoIP", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "BIT 4103", "title": "Disaster Recovery and Business Continuity", "creditHours": 3, "year": 4, "semester": 1 },
-      { "code": "BIT 4201", "title": "IT Capstone Project", "creditHours": 4, "year": 4, "semester": 2 },
-      { "code": "BIT 4202", "title": "Internet of Things (IoT) Systems", "creditHours": 3, "year": 4, "semester": 2 },
-      { "code": "BIT 4203", "title": "ICT Policy and Legal Frameworks", "creditHours": 2, "year": 4, "semester": 2 },
-      { "code": "BIT 4204", "title": "Enterprise Systems Integration", "creditHours": 3, "year": 4, "semester": 2 }
+      {
+        "code": "BIT 1101",
+        "title": "Information Systems Fundamentals",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "BIT 1102",
+        "title": "Computer Hardware and Troubleshooting",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "BIT 1103",
+        "title": "Business Mathematics for IT",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 1
+      },
+      {
+        "code": "BIT 1201",
+        "title": "Computer Networks Fundamentals",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "BIT 1202",
+        "title": "Systems Administration Basics",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "BIT 1203",
+        "title": "Introduction to Web Technologies",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "BIT 1204",
+        "title": "IT Project Management Basics",
+        "creditHours": 3,
+        "year": 1,
+        "semester": 2
+      },
+      {
+        "code": "BIT 2101",
+        "title": "Systems Analysis and Design",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "BIT 2102",
+        "title": "Database Systems Administration",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "BIT 2103",
+        "title": "Enterprise Networking",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 1
+      },
+      {
+        "code": "BIT 2201",
+        "title": "Server and Cloud Administration",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "BIT 2202",
+        "title": "Information Security Fundamentals",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "BIT 2203",
+        "title": "Web and Mobile Application Basics",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "BIT 2204",
+        "title": "IT Service Management",
+        "creditHours": 3,
+        "year": 2,
+        "semester": 2
+      },
+      {
+        "code": "BIT 3101",
+        "title": "Network Infrastructure and Routing",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "BIT 3102",
+        "title": "Linux and Windows System Administration",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "BIT 3103",
+        "title": "Enterprise Data Management",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 1
+      },
+      {
+        "code": "BIT 3201",
+        "title": "Cloud Architecture and Services",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "BIT 3202",
+        "title": "Cybersecurity and Compliance",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "BIT 3203",
+        "title": "E-Commerce and Enterprise Portals",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "BIT 3204",
+        "title": "IT Audit and Controls",
+        "creditHours": 3,
+        "year": 3,
+        "semester": 2
+      },
+      {
+        "code": "BIT 4101",
+        "title": "IT Governance and Strategy",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "BIT 4102",
+        "title": "Unified Communications and VoIP",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "BIT 4103",
+        "title": "Disaster Recovery and Business Continuity",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 1
+      },
+      {
+        "code": "BIT 4201",
+        "title": "IT Capstone Project",
+        "creditHours": 4,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "BIT 4202",
+        "title": "Internet of Things (IoT) Systems",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "BIT 4203",
+        "title": "ICT Policy and Legal Frameworks",
+        "creditHours": 2,
+        "year": 4,
+        "semester": 2
+      },
+      {
+        "code": "BIT 4204",
+        "title": "Enterprise Systems Integration",
+        "creditHours": 3,
+        "year": 4,
+        "semester": 2
+      }
     ]
   }
 ]
