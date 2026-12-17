@@ -1,11 +1,132 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+
+    <title>Course Registration | JOOUST</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/registration.css">
 </head>
+
 <body>
-    
+
+    <!-- Website Header -->
+    <header class="portal-header">
+
+        <div class="topbar">
+            <div class="topbar-inner">
+
+                <div class="brand-group">
+                    <a href="index.html" class="brand-logo">
+                        <span>JOOUST</span>
+                    </a>
+
+                    <span class="brand-divider">|</span>
+                    <span class="module-pill">Student Portal</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="subnav">
+            <div class="subnav-inner">
+
+                <a href="index.html" class="subnav-link">
+                    Dashboard
+                </a>
+
+                <a href="courses.html" class="subnav-link">
+                    Browse Units
+                </a>
+
+                <a href="registration.html"
+                   class="subnav-link is-active"
+                   aria-current="page">
+                    Course Registration
+                </a>
+
+                <a href="about.html" class="subnav-link">
+                    About
+                </a>
+
+            </div>
+        </nav>
+
+    </header>
+
+
+    <!-- Main Registration Content -->
+    <main class="registration-container">
+
+        <!-- Page Introduction -->
+        <section class="registration-intro">
+
+            <h1>Course Registration</h1>
+
+            <p>
+                Select and manage your units for the current semester.
+            </p>
+
+        </section>
+
+
+        <!-- Registration Information -->
+        <section class="registration-info">
+
+            <h2>Registration Details</h2>
+
+            <p>Academic Year: 2026/2027</p>
+            <p>Semester: To be confirmed</p>
+
+        </section>
+
+
+        <!-- Selected Units -->
+        <section class="selected-units">
+
+            <h2>My Selected Units</h2>
+
+            <div id="selectedUnitsList">
+
+                <p>No units selected yet.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Credit Summary -->
+        <section class="credit-summary">
+
+            <h2>Registration Summary</h2>
+
+            <p>
+                Total Units:
+                <span id="totalUnits">0</span>
+            </p>
+
+            <p>
+                Total Credit Hours:
+                <span id="totalCredits">0</span>
+            </p>
+
+        </section>
+
+
+        <!-- Registration Actions -->
+        <section class="registration-actions">
+
+            <button type="button" id="saveRegistration">
+                Save Registration
+            </button>
+
+        </section>
+
+    </main>
+<script src="../js/registration.js"></script>
 </body>
 </html>
