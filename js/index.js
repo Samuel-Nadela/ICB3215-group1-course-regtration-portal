@@ -1,4 +1,5 @@
 import { renderCoursesView, clearSelectedUnits } from "./courses.js";
+import { renderRegistrationView } from "./registration.js";
 
 const STORAGE_KEYS = {
   THEME: "eduportal_theme",
@@ -133,6 +134,15 @@ async function switchView(viewName) {
     });
     return;
   }
+  if (viewName === "registration") {
+    if (modulePill) modulePill.textContent = "Course Registration";
+
+    await renderRegistrationView(viewContainer, getCurrentStudent(), {
+      onRequireLogin: openLoginModal
+    });
+
+    return;
+}
 
   if (viewName === "dashboard") {
     renderDashboardView();
@@ -170,7 +180,7 @@ async function loadPortalData() {
     restoreSession();
 
     const initialView = window.location.hash.replace("#", "") || "dashboard";
-    const validViews = ["dashboard", "courses", "degree-progress", "help-support"];
+    const validViews = ["dashboard", "courses", "registration", "degree-progress", "help-support"];
     switchView(validViews.includes(initialView) ? initialView : "dashboard");
   } catch (err) {
     console.error("Failed to fetch student.json:", err);
