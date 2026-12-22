@@ -98,7 +98,7 @@ function renderDashboardView() {
   if (!student) {
     viewContainer.innerHTML = `
       <section class="page-intro">
-        <h1>Welcome to the JOOUST Student Portal</h1>
+        <h1>Welcome to the CyberVerse University Student Portal</h1>
         <p>Sign in with your registration number to browse units for your admitted program and complete semester registration.</p>
       </section>
       <button type="button" id="dashSignInBtn" class="btn-primary">Sign In</button>
