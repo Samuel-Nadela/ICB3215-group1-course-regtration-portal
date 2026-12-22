@@ -1,132 +1,53 @@
 
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="registration-container">
 
-    <title>Course Registration | JOOUST</title>
+    <!-- Page Introduction -->
+    <section class="registration-intro">
+        <h1>Course Registration</h1>
+        <p>Review and manage your selected units for the current semester.</p>
+    </section>
 
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/registration.css">
-</head>
+    <!-- Student Information -->
+    <section class="registration-info">
+        <h2>Student Information</h2>
 
-<body>
+        <p>Name: <span id="registrationStudentName">Loading...</span></p>
+        <p>Registration Number: <span id="registrationRegNo">Loading...</span></p>
+        <p>Programme: <span id="registrationMajor">Loading...</span></p>
+        <p>Year and Semester: <span id="registrationStanding">Loading...</span></p>
+    </section>
 
-    <!-- Website Header -->
-    <header class="portal-header">
+    <!-- Registration Period -->
+    <section class="registration-info">
+        <h2>Registration Details</h2>
+        <p>Semester: <span id="registrationSemester">Loading...</span></p>
+        <p>Deadline: <span id="registrationDeadline">Loading...</span></p>
+    </section>
 
-        <div class="topbar">
-            <div class="topbar-inner">
+    <!-- Selected Units -->
+    <section class="selected-units">
+        <h2>My Selected Units</h2>
 
-                <div class="brand-group">
-                    <a href="index.html" class="brand-logo">
-                        <span>JOOUST</span>
-                    </a>
-
-                    <span class="brand-divider">|</span>
-                    <span class="module-pill">Student Portal</span>
-                </div>
-
-            </div>
+        <div id="selectedUnitsList">
+            <p>No units selected yet.</p>
         </div>
+    </section>
 
-        <!-- Navigation -->
-        <nav class="subnav">
-            <div class="subnav-inner">
+    <!-- Registration Summary -->
+    <section class="credit-summary">
+        <h2>Registration Summary</h2>
 
-                <a href="index.html" class="subnav-link">
-                    Dashboard
-                </a>
+        <p>Total Units: <span id="totalUnits">0</span></p>
+        <p>Total Credit Hours: <span id="totalCredits">0</span></p>
+    </section>
 
-                <a href="courses.html" class="subnav-link">
-                    Browse Units
-                </a>
+    <!-- Registration Actions -->
+    <section class="registration-actions">
+    <button type="button" id="saveRegistration">
+        Save Registration
+    </button>
 
-                <a href="registration.html"
-                   class="subnav-link is-active"
-                   aria-current="page">
-                    Course Registration
-                </a>
+    <p id="registrationMessage" role="status"></p>
+</section>
 
-                <a href="about.html" class="subnav-link">
-                    About
-                </a>
-
-            </div>
-        </nav>
-
-    </header>
-
-
-    <!-- Main Registration Content -->
-    <main class="registration-container">
-
-        <!-- Page Introduction -->
-        <section class="registration-intro">
-
-            <h1>Course Registration</h1>
-
-            <p>
-                Select and manage your units for the current semester.
-            </p>
-
-        </section>
-
-
-        <!-- Registration Information -->
-        <section class="registration-info">
-
-            <h2>Registration Details</h2>
-
-            <p>Academic Year: 2026/2027</p>
-            <p>Semester: To be confirmed</p>
-
-        </section>
-
-
-        <!-- Selected Units -->
-        <section class="selected-units">
-
-            <h2>My Selected Units</h2>
-
-            <div id="selectedUnitsList">
-
-                <p>No units selected yet.</p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Credit Summary -->
-        <section class="credit-summary">
-
-            <h2>Registration Summary</h2>
-
-            <p>
-                Total Units:
-                <span id="totalUnits">0</span>
-            </p>
-
-            <p>
-                Total Credit Hours:
-                <span id="totalCredits">0</span>
-            </p>
-
-        </section>
-
-
-        <!-- Registration Actions -->
-        <section class="registration-actions">
-
-            <button type="button" id="saveRegistration">
-                Save Registration
-            </button>
-
-        </section>
-
-    </main>
-<script src="../js/registration.js"></script>
-</body>
-</html>
+</section>
